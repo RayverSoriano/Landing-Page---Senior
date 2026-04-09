@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+  <title>OSCA Bauan - Office of Senior Citizens Affairs | Fully Fixed Header & Responsive Hero</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "secondary-fixed-dim": "#ffb4aa",
+            "on-primary": "#ffffff",
+            "tertiary-fixed-dim": "#ffb5a1",
+            "on-primary-fixed-variant": "#253e9c",
+            "surface-container": "#efedef",
+            "on-secondary-fixed": "#410001",
+            "tertiary-container": "#7c1c00",
+            "surface-container-highest": "#e4e2e4",
+            "background": "#fbf9fb",
+            "tertiary": "#551000",
+            "error-container": "#ffdad6",
+            "outline": "#757683",
+            "surface-dim": "#dbd9db",
+            "surface-tint": "#4057b5",
+            "on-primary-container": "#94a7ff",
+            "error": "#ba1a1a",
+            "primary-fixed-dim": "#b8c4ff",
+            "on-secondary-fixed-variant": "#930007",
+            "secondary": "#bc000d",
+            "tertiary-fixed": "#ffdbd1",
+            "primary-container": "#1d3795",
+            "primary": "#001f78",
+            "on-secondary": "#ffffff",
+            "on-tertiary-fixed-variant": "#882000",
+            "on-primary-fixed": "#001355",
+            "surface": "#fbf9fb",
+            "surface-container-low": "#f5f3f5",
+            "surface-bright": "#fbf9fb",
+            "on-error-container": "#93000a",
+            "on-secondary-container": "#fffbff",
+            "on-surface": "#1b1c1d",
+            "on-tertiary-fixed": "#3b0900",
+            "surface-variant": "#e4e2e4",
+            "outline-variant": "#c5c5d4",
+            "on-surface-variant": "#444652",
+            "on-background": "#1b1c1d",
+            "inverse-on-surface": "#f2f0f2",
+            "on-tertiary": "#ffffff",
+            "primary-fixed": "#dde1ff",
+            "surface-container-high": "#e9e7e9",
+            "surface-container-lowest": "#ffffff",
+            "inverse-surface": "#303032",
+            "on-error": "#ffffff",
+            "secondary-fixed": "#ffdad5",
+            "secondary-container": "#e51e1d",
+            "on-tertiary-container": "#ff8c6c",
+            "inverse-primary": "#b8c4ff"
+          },
+          borderRadius: {
+            DEFAULT: "0.125rem",
+            lg: "0.25rem",
+            xl: "0.5rem",
+            full: "0.75rem"
+          },
+          fontFamily: {
+            headline: ["Plus Jakarta Sans"],
+            body: ["Public Sans"],
+            label: ["Public Sans"]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* CRITICAL: Prevent horizontal scroll */
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+      position: relative;
+    }
+    * {
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    
+    /* FIXED HEADER - Always visible on scroll up and down */
+    .fixed-header {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      width: 100% !important;
+      z-index: 9999 !important;
+      background-color: #ffffff !important;
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08) !important;
+      transition: none !important;
+    }
+    
+    /* Add padding to body to prevent content from hiding under fixed header */
+    body {
+      padding-top: 74px !important;
+    }
+    
+    @media (max-width: 768px) {
+      body {
+        padding-top: 68px !important;
+      }
+    }
+    
+    /* Fix hero image - NO CROPPING, fully responsive */
+    .hero-image-container {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+    
+    .hero-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+    }
+    
+    /* For larger screens, adjust position to show more of the image */
+    @media (min-width: 1280px) {
+      .hero-image {
+        object-position: center 40%;
+      }
+    }
+    
+    @media (min-width: 1920px) {
+      .hero-image {
+        object-fit: cover;
+        object-position: center 50%;
+      }
+    }
+    
+    /* Mobile menu - solid white background */
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100vh;
+      width: 85%;
+      max-width: 340px;
+      background-color: #ffffff !important;
+      box-shadow: -8px 0 30px rgba(0, 0, 0, 0.2);
+      z-index: 10000;
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      overflow-y: auto;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+    
+    body.menu-open {
+      overflow: hidden;
+    }
+    
+    /* Menu overlay */
+    .menu-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 9999;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease;
+    }
+    
+    .menu-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    /* Mobile nav links - clearly visible */
+    .mobile-nav-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #1b1c1d;
+      background: transparent;
+      border-radius: 12px;
+      transition: all 0.2s;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    
+    .mobile-nav-link:hover {
+      background-color: #f0f2f8;
+      color: #001f78;
+    }
+    
+    /* Desktop nav links */
+    .nav-link {
+      transition: all 0.2s;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+    }
+    
+    .nav-link-active {
+      color: #001f78 !important;
+      border-bottom-color: #bc000d !important;
+    }
+    
+    /* Ticker animation */
+    @keyframes ticker {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    .ticker-content {
+      display: inline-flex;
+      animation: ticker 30s linear infinite;
+      white-space: nowrap;
+      gap: 2rem;
+    }
+    .ticker-wrap {
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    
+    /* Smooth scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* Section scroll margin for fixed header */
+    section[id], div[id] {
+      scroll-margin-top: 90px;
+    }
+    
+    /* Ensure all images are responsive */
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    /* Fix any overflow issues */
+    .overflow-hidden {
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="bg-background font-body text-on-surface overflow-x-hidden">
+  
+  <!-- FIXED HEADER - Always visible, never hides on scroll -->
+  <header id="mainHeader" class="fixed-header bg-white shadow-md" style="position: fixed !important; top: 0 !important;">
+    <nav class="flex justify-between items-center px-4 md:px-8 py-3 md:py-4 max-w-7xl mx-auto w-full">
+      <div class="flex items-center gap-3">
+        <span class="text-xl md:text-2xl font-black text-[#001f78] font-headline tracking-tighter">OSCA Bauan</span>
+      </div>
+      
+      <!-- Desktop Navigation -->
+      <div class="hidden md:flex items-center space-x-6 lg:space-x-8">
+        <a href="#home" data-nav="home" class="nav-link text-slate-700 hover:text-[#001f78] font-headline font-bold text-base lg:text-lg">Home</a>
+        <a href="#programs" data-nav="programs" class="nav-link text-slate-700 hover:text-[#001f78] font-headline font-bold text-base lg:text-lg">Programs</a>
+        <a href="#news" data-nav="news" class="nav-link text-slate-700 hover:text-[#001f78] font-headline font-bold text-base lg:text-lg">News</a>
+        <a href="#about" data-nav="about" class="nav-link text-slate-700 hover:text-[#001f78] font-headline font-bold text-base lg:text-lg">About</a>
+        <a href="#contact" data-nav="contact" class="nav-link text-slate-700 hover:text-[#001f78] font-headline font-bold text-base lg:text-lg">Contact</a>
+      </div>
+      
+      <!-- Mobile Menu Button -->
+      <button id="hamburgerBtn" class="md:hidden p-2 text-primary hover:bg-gray-100 rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-primary/40 z-50 relative" aria-label="Open navigation menu">
+        <span class="material-symbols-outlined text-3xl">menu</span>
+      </button>
+    </nav>
+  </header>
+  
+  <!-- Mobile Menu Overlay -->
+  <div id="menuOverlay" class="menu-overlay"></div>
+  
+  <!-- Mobile Navigation Drawer - Fully visible -->
+  <div id="mobileMenu" class="mobile-menu">
+    <div class="flex justify-between items-center pb-6 mb-4 border-b border-gray-200">
+      <span class="text-2xl font-black text-primary font-headline">OSCA Bauan</span>
+      <button id="closeMenuBtn" class="p-2 rounded-full hover:bg-gray-100 transition-colors" aria-label="Close menu">
+        <span class="material-symbols-outlined text-gray-700 text-2xl">close</span>
+      </button>
+    </div>
+    
+    <div class="flex flex-col gap-2 mt-2">
+      <a href="#home" data-nav-mobile="home" class="mobile-nav-link">
+        <span class="material-symbols-outlined text-primary text-2xl">home</span>
+        <span>Home</span>
+      </a>
+      <a href="#programs" data-nav-mobile="programs" class="mobile-nav-link">
+        <span class="material-symbols-outlined text-primary text-2xl">apps</span>
+        <span>Programs</span>
+      </a>
+      <a href="#news" data-nav-mobile="news" class="mobile-nav-link">
+        <span class="material-symbols-outlined text-primary text-2xl">newspaper</span>
+        <span>News</span>
+      </a>
+      <a href="#about" data-nav-mobile="about" class="mobile-nav-link">
+        <span class="material-symbols-outlined text-primary text-2xl">info</span>
+        <span>About</span>
+      </a>
+      <a href="#contact" data-nav-mobile="contact" class="mobile-nav-link">
+        <span class="material-symbols-outlined text-primary text-2xl">contact_support</span>
+        <span>Contact</span>
+      </a>
+    </div>
+    
+    <div class="mt-auto pt-8 mt-8 border-t border-gray-100">
+      <div class="text-xs text-gray-500 space-y-2">
+        <p>📍 Ground Floor, Municipal Hall</p>
+        <p>📞 (043) 727-XXXX</p>
+        <p>✉️ osca@bauan.gov.ph</p>
+        <p class="pt-2 text-center">© 2024 OSCA Bauan</p>
+      </div>
+    </div>
+  </div>
+  
+  <!-- News Ticker -->
+  <section class="bg-primary-container text-on-primary-container py-2 overflow-hidden border-none relative z-10">
+    <div class="ticker-wrap w-full">
+      <div class="ticker-content font-headline font-semibold text-sm flex gap-12 items-center px-4">
+        <span class="flex items-center gap-2"><span class="material-symbols-outlined text-sm">campaign</span> ADVISORY: Quarterly Social Pension distribution starts on Monday, December 2 at the Bauan Municipal Plaza.</span>
+        <span class="flex items-center gap-2"><span class="material-symbols-outlined text-sm">medical_services</span> FREE Health Check-up for Senior Citizens every Thursday morning at the OSCA Office.</span>
+        <span class="flex items-center gap-2"><span class="material-symbols-outlined text-sm">info</span> New OSCA IDs now available for collection for applicants from August to October 2024.</span>
+      </div>
+    </div>
+  </section>
+  
+  <main>
+    <!-- Hero Section - FIXED: No image cropping, fully responsive -->
+    <section id="home" class="relative h-[85vh] min-h-[550px] md:min-h-[650px] lg:h-[750px] flex items-center overflow-hidden">
+      <div class="hero-image-container">
+        <picture>
+          <!-- Mobile optimized -->
+          <source media="(max-width: 768px)" srcset="https://lh3.googleusercontent.com/aida-public/AB6AXuBiCWwdTh4USRnyNEipbMJUZxeVP8y-hdy-BvvwOwrINNOF_rlX2VwZ_iA253b6qhhq1U1Z5pXltr6tBOOzjJtB4TKNHaRkZeqluOTDEdfGFQ2Vf0BwOKyOt-d9zWil2okQylcm_c3Y88WGomOdlQ9FkLAg5RAcflqozJdhvzrdq69qu93WNkrm6PC-jTnGLDCpgTxypWjRi5mFcGRSHbiJRl0og06aWiB8Zi9FXIaC9HtBz6Ox3soe-1u881A7M2qqvJT9VqZB3D7B">
+          <!-- Desktop: ensure full visibility, no cut-off -->
+          <img class="hero-image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiCWwdTh4USRnyNEipbMJUZxeVP8y-hdy-BvvwOwrINNOF_rlX2VwZ_iA253b6qhhq1U1Z5pXltr6tBOOzjJtB4TKNHaRkZeqluOTDEdfGFQ2Vf0BwOKyOt-d9zWil2okQylcm_c3Y88WGomOdlQ9FkLAg5RAcflqozJdhvzrdq69qu93WNkrm6PC-jTnGLDCpgTxypWjRi5mFcGRSHbiJRl0og06aWiB8Zi9FXIaC9HtBz6Ox3soe-1u881A7M2qqvJT9VqZB3D7B" alt="Senior citizens community celebration in Bauan" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%;">
+        </picture>
+        <div class="absolute inset-0 bg-gradient-to-r from-primary/85 via-primary/40 to-transparent"></div>
+      </div>
+      <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-8 w-full">
+        <div class="max-w-2xl">
+          <span class="inline-block bg-secondary text-on-secondary px-4 py-1 rounded-full text-sm font-bold tracking-widest mb-6 font-headline">LUNSOD NG BAUAN</span>
+          <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-on-primary font-headline leading-[1.05] tracking-tight mb-6 md:mb-8">
+            Pusong Para sa <span class="text-secondary-fixed-dim">Seniors</span>
+          </h1>
+          <p class="text-base md:text-xl lg:text-2xl text-on-primary/90 font-body leading-relaxed mb-8 md:mb-10 max-w-xl">
+            Dedicated to honoring and serving the vibrant senior citizen community of Bauan with dignity, respect, and accessible care.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <button class="bg-secondary text-on-secondary px-6 md:px-8 py-3 md:py-4 rounded-xl font-headline font-extrabold text-base md:text-lg flex items-center gap-3 shadow-xl hover:scale-[1.02] transition-all">Register Now <span class="material-symbols-outlined">arrow_forward</span></button>
+            <button class="bg-white/10 backdrop-blur-md text-on-primary border border-white/20 px-6 md:px-8 py-3 md:py-4 rounded-xl font-headline font-extrabold text-base md:text-lg hover:bg-white/20 transition-all">Verify Now</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Banner Programs Section -->
+    <section id="programs" class="py-16 md:py-24 px-6 md:px-8 max-w-7xl mx-auto scroll-mt-24">
+      <div class="mb-12 md:mb-16">
+        <h2 class="text-3xl md:text-4xl font-black text-primary font-headline mb-4">Banner Programs</h2>
+        <p class="text-base md:text-lg text-on-surface-variant">Dedicated initiatives for a better quality of life.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        <div class="md:col-span-8 group relative rounded-xl overflow-hidden editorial-shadow bg-surface-container-lowest p-6 md:p-8 flex flex-col justify-end min-h-[280px] md:min-h-[320px]">
+          <div class="absolute top-0 right-0 p-6"><span class="material-symbols-outlined text-primary text-5xl opacity-20">medical_services</span></div>
+          <div class="relative z-10"><span class="bg-primary/10 text-primary px-3 py-1 rounded-lg text-xs font-bold font-headline mb-4 inline-block">HEALTH &amp; WELLNESS</span><h3 class="text-2xl md:text-3xl font-bold text-primary font-headline mb-3">Health &amp; Wellness</h3><p class="text-on-surface-variant text-base mb-6 max-w-md">Free medical check-ups, discounted medicine, and specialized geriatric care services.</p><button class="text-secondary font-bold font-headline flex items-center gap-2 group-hover:gap-4 transition-all">Learn More <span class="material-symbols-outlined">arrow_right_alt</span></button></div>
+        </div>
+        <div class="md:col-span-4 group rounded-xl overflow-hidden editorial-shadow bg-primary text-on-primary p-6 md:p-8 flex flex-col min-h-[280px] md:min-h-[320px]"><span class="material-symbols-outlined text-4xl mb-auto">payments</span><div><h3 class="text-2xl font-bold font-headline mb-2">Social Pension</h3><p class="text-on-primary/80 mb-6 text-sm">Quarterly financial assistance for indigent senior citizens.</p><button class="bg-white/20 hover:bg-white/30 px-4 py-2 rounded-lg text-sm font-bold transition-all">Apply Now</button></div></div>
+        <div class="md:col-span-12 group rounded-xl overflow-hidden editorial-shadow bg-surface-container-high p-6 md:p-8 flex flex-col md:flex-row items-center gap-6"><div class="flex-1"><span class="bg-secondary/10 text-secondary px-3 py-1 rounded-lg text-xs font-bold font-headline mb-4 inline-block">EMPOWERMENT</span><h3 class="text-2xl md:text-3xl font-bold text-primary font-headline mb-3">Livelihood Programs</h3><p class="text-on-surface-variant text-base">Empowering our elders through community projects, training, and handicraft workshops.</p></div><div class="hidden sm:block w-24 h-24 rounded-xl bg-secondary/10 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-secondary text-4xl">volunteer_activism</span></div></div>
+      </div>
+    </section>
+    
+    <!-- Latest News Section -->
+    <section id="news" class="bg-surface-container-low py-16 md:py-24 px-6 md:px-8 scroll-mt-20">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-center justify-between mb-12 gap-6">
+          <h2 class="text-3xl md:text-4xl font-black text-primary font-headline">Latest Updates</h2>
+          <a class="inline-flex items-center gap-2 text-secondary font-bold font-headline hover:underline" href="#">View All News <span class="material-symbols-outlined">arrow_forward</span></a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <article class="bg-surface rounded-xl overflow-hidden editorial-shadow group cursor-pointer"><div class="aspect-video overflow-hidden bg-gray-200"><img class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAF0sh6wTxsMR1o2nPxpYQNqah5V8P1yE6nBW0nL7OScfZk6zDi8NZ9IawOpKAlI1_V89tLI3i_XKVHk7QAv7S4Yi3oFHaerooAqnV6PKi-uPE7Wd0EE7A4BkCDSigxJ4jI6UyPN4nqEZA4_4Yn0Bt7UrOKgw64WRcdla5IEISss6Gu6vueawSrmDetv7pKPu1fUqbVhhHxl2TGbFX_9YlC-jXbLtVCFJ8ovTuTjiYv1Wg6ojzjWANcQA3d8bZ_GYCF3s1I--J-inuC" alt="Elderly celebration"></div><div class="p-6"><time class="text-sm font-bold text-secondary font-headline uppercase tracking-widest">Oct 24, 2024</time><h4 class="text-xl font-bold text-primary font-headline mt-3 mb-4">Successful Elderly Week Celebration 2024</h4><p class="text-on-surface-variant line-clamp-3">Over 500 attendees participated in traditional games and talent showcases.</p></div></article>
+          <article class="bg-surface rounded-xl overflow-hidden editorial-shadow group cursor-pointer"><div class="aspect-video overflow-hidden bg-gray-200"><img class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnkjyghVOGCXv3_2AiFLz0iegcNPqsavrGZilKQW6zSMKRDI8V70yhiWPD5ZazZJcvicFXp1yIxV0XAESPQDNksWyzg0SKZMGHL760PAtU5AGKTJfZH9Dz6AEviBXB8VJUCcnARrw0sPC5FG6wRA3pBPiFq8tUON-KfLrheDn5BIaJsjmeOffHcHUhkLaIY2mrtutkmTXFu0KvsXyXmg2Lg7n8N65pnPNJ2y7MRLOSV_D81O_z4-mawukDQYKvlBKuoyWkEV-SfsEc" alt="Health partnership"></div><div class="p-6"><time class="text-sm font-bold text-secondary font-headline uppercase tracking-widest">Oct 18, 2024</time><h4 class="text-xl font-bold text-primary font-headline mt-3 mb-4">New Health Partnership with Bauan General Hospital</h4><p class="text-on-surface-variant line-clamp-3">Dedicated express lanes and additional laboratory discounts.</p></div></article>
+          <article class="bg-surface rounded-xl overflow-hidden editorial-shadow group cursor-pointer"><div class="aspect-video overflow-hidden bg-gray-200"><img class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkcOxqLTqKAUY8pB8RzBjAeeAGsRyosF4iSdxF85sqW93qg5Sd4iyLxqxHMt84ZzN2sVWpcw2vGukcHujBMGZs10Qqhj4-YgmfUtOFCScozJNGYgDfLFDQ8JV7HiESp0ue-hBLN1-gDDVUmRm-9mMHqE3kI8rVDq41mKUo6QL8YpzoUeJD64H-smLvsgBLnZ650-TTdNA4sjXgAB74c_JwcruLzp7cJGBRP6DOwtFflGZl_90Sfg3bvZn9AESFnburLFLxOnjhU7qN" alt="Digital workshop"></div><div class="p-6"><time class="text-sm font-bold text-secondary font-headline uppercase tracking-widest">Oct 12, 2024</time><h4 class="text-xl font-bold text-primary font-headline mt-3 mb-4">Digital Literacy Workshop for Seniors</h4><p class="text-on-surface-variant line-clamp-3">Learning social media and online banking basics.</p></div></article>
+        </div>
+      </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="py-16 md:py-24 px-6 md:px-8 max-w-7xl mx-auto scroll-mt-24">
+      <div class="bg-primary-container rounded-xl p-6 md:p-12 flex flex-col lg:flex-row items-center gap-10 editorial-shadow">
+        <div class="lg:w-1/2">
+          <h2 class="text-3xl md:text-4xl font-black text-on-primary-container font-headline mb-6">About OSCA Bauan</h2>
+          <p class="text-on-primary-container/80 text-base md:text-xl mb-6">The Office of Senior Citizens Affairs (OSCA) Bauan is committed to promoting the welfare, rights, and empowerment of senior citizens. Established under the Expanded Senior Citizens Act, we provide accessible services, social pension distribution, health programs, and community engagement initiatives.</p>
+          <p class="text-on-primary-container/70 text-base">We honor the wisdom and contributions of our elderly population, ensuring they live with dignity, security, and opportunities for active participation.</p>
+          <div class="mt-8"><button class="bg-secondary text-on-secondary px-6 py-3 rounded-xl font-bold">Learn More</button></div>
+        </div>
+        <div class="lg:w-1/2 flex justify-center"><div class="relative w-full max-w-sm aspect-square bg-white/5 rounded-xl flex items-center justify-center p-8"><div class="w-full h-full border-4 border-dashed border-white/20 rounded-xl flex items-center justify-center"><span class="material-symbols-outlined text-on-primary-container text-7xl md:text-9xl opacity-40">diversity_3</span></div><div class="absolute -bottom-4 bg-secondary text-on-secondary px-5 py-2 rounded-lg font-bold shadow-xl text-sm">Since 2008</div></div></div>
+      </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 md:py-24 px-6 md:px-8 bg-surface-container-low scroll-mt-20">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div><h2 class="text-3xl md:text-4xl font-black text-primary font-headline mb-6">Get in Touch</h2><p class="text-base md:text-lg text-on-surface-variant mb-8">Visit our main office or reach out through digital channels.</p><div class="space-y-6"><div class="flex gap-4"><div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-primary">location_on</span></div><div><h4 class="text-lg font-bold text-primary font-headline mb-1">Office Location</h4><p class="text-on-surface-variant">Ground Floor, Municipal Hall, Bauan, Batangas 4201</p></div></div><div class="flex gap-4"><div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-primary">call</span></div><div><h4 class="text-lg font-bold text-primary font-headline mb-1">Phone Number</h4><p class="text-on-surface-variant">(043) 727-XXXX / +63 917 XXX XXXX</p></div></div><div class="flex gap-4"><div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-primary">mail</span></div><div><h4 class="text-lg font-bold text-primary font-headline mb-1">Email Address</h4><p class="text-on-surface-variant">osca@bauan.gov.ph</p></div></div></div></div>
+        <div class="relative overflow-hidden rounded-xl h-[350px] md:h-[450px] shadow-xl"><img class="w-full h-full object-cover object-center" src="https://onebauan.com/images/bauan-municipal-office.jpg" alt="Bauan Municipal Hall"><div class="absolute inset-0 bg-gradient-to-t from-primary/30 to-transparent"></div></div>
+      </div>
+    </section>
+  </main>
+  
+  <!-- Footer -->
+  <footer class="bg-slate-100 border-t-8 border-[#001f78]"><div class="max-w-7xl mx-auto px-6 md:px-12 py-12 grid grid-cols-1 md:grid-cols-4 gap-10"><div><span class="text-xl font-bold text-[#001f78] font-headline mb-4 block">OSCA Bauan</span><p class="text-slate-600 text-sm">Empowering senior citizens of Bauan.</p></div><div><h5 class="text-[#001f78] font-headline font-bold mb-5">Quick Links</h5><ul class="space-y-2"><li><a href="#home" class="text-slate-600 hover:text-[#bc000d] transition-all">Home</a></li><li><a href="#programs" class="text-slate-600 hover:text-[#bc000d] transition-all">Programs</a></li><li><a href="#news" class="text-slate-600 hover:text-[#bc000d] transition-all">News</a></li><li><a href="#about" class="text-slate-600 hover:text-[#bc000d] transition-all">About</a></li><li><a href="#contact" class="text-slate-600 hover:text-[#bc000d] transition-all">Contact</a></li></ul></div><div><h5 class="text-[#001f78] font-headline font-bold mb-5">Resources</h5><ul class="space-y-2"><li><a href="#" class="text-slate-600 hover:text-[#bc000d]">Senior ID Application</a></li><li><a href="#" class="text-slate-600 hover:text-[#bc000d]">Social Pension Form</a></li></ul></div><div><h5 class="text-[#001f78] font-headline font-bold mb-5">Government</h5><ul class="space-y-2"><li><a href="#" class="text-slate-600 hover:text-[#bc000d]">DSWD</a></li><li><a href="#" class="text-slate-600 hover:text-[#bc000d]">NCSC</a></li></ul></div></div><div class="max-w-7xl mx-auto px-6 md:px-12 py-6 border-t border-slate-200"><p class="text-slate-600 text-center text-sm">© 2024 Office of Senior Citizens Affairs (OSCA) Bauan. All Rights Reserved.</p></div></footer>
+
+  <script>
+    (function() {
+      // Mobile menu elements
+      const hamburgerBtn = document.getElementById('hamburgerBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const closeMenuBtn = document.getElementById('closeMenuBtn');
+      const menuOverlay = document.getElementById('menuOverlay');
+      
+      function openMenu() {
+        if (mobileMenu) {
+          mobileMenu.classList.add('open');
+          document.body.classList.add('menu-open');
+          if (menuOverlay) menuOverlay.classList.add('active');
+        }
+      }
+      
+      function closeMenu() {
+        if (mobileMenu) {
+          mobileMenu.classList.remove('open');
+          document.body.classList.remove('menu-open');
+          if (menuOverlay) menuOverlay.classList.remove('active');
+        }
+      }
+      
+      if (hamburgerBtn) hamburgerBtn.addEventListener('click', openMenu);
+      if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeMenu);
+      if (menuOverlay) menuOverlay.addEventListener('click', closeMenu);
+      
+      // Mobile nav links - close and scroll
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+          const targetId = link.getAttribute('href');
+          if (targetId && targetId !== '#') {
+            e.preventDefault();
+            closeMenu();
+            setTimeout(() => {
+              const targetEl = document.querySelector(targetId);
+              if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth' });
+            }, 200);
+          }
+        });
+      });
+      
+      // Desktop nav smooth scroll
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetId = link.getAttribute('href');
+          if (targetId && targetId !== '#') {
+            const targetEl = document.querySelector(targetId);
+            if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth' });
+            document.querySelectorAll('.nav-link').forEach(nav => nav.classList.remove('nav-link-active'));
+            link.classList.add('nav-link-active');
+          }
+        });
+      });
+      
+      // Footer links scroll
+      document.querySelectorAll('footer a[href^="#"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetId = link.getAttribute('href');
+          if (targetId && targetId !== '#') {
+            const targetEl = document.querySelector(targetId);
+            if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+      
+      // Active link highlight on scroll
+      const sections = ['home', 'programs', 'news', 'about', 'contact'];
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            document.querySelectorAll('.nav-link').forEach(link => {
+              link.classList.remove('nav-link-active');
+              if (link.getAttribute('href') === `#${id}`) {
+                link.classList.add('nav-link-active');
+              }
+            });
+          }
+        });
+      }, { threshold: 0.3 });
+      
+      sections.forEach(sectionId => {
+        const section = document.getElementById(sectionId);
+        if (section) observer.observe(section);
+      });
+      
+      // Set home active by default
+      const homeLink = document.querySelector('.nav-link[href="#home"]');
+      if (homeLink) homeLink.classList.add('nav-link-active');
+    })();
+  </script>
+</body>
+</html>
